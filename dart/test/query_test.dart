@@ -5,6 +5,19 @@ import 'package:test/test.dart';
 import 'support/test_data.dart';
 
 void main() {
+  test('documents without a URI are indexed by identity', () {
+    GherkinDocument document() =>
+        GherkinDocument.fromJson({'comments': <Object>[]});
+    final first = document();
+    final second = document();
+    final query = Query()
+      ..update(Envelope(gherkinDocument: first))
+      ..update(Envelope(gherkinDocument: second));
+    expect(query.findLineageBy(first)?.document, same(first));
+    expect(query.findLineageBy(second)?.document, same(second));
+    expect(query.findLineageBy(document()), isNull);
+  });
+
   test('only the last attempt contributes to the case totals', () {
     final query = loadQuery('retry');
     expect(query.countTestCasesStarted(), 4);
@@ -135,6 +148,7 @@ void main() {
       query.findHookBy,
       query.findTestStepBy,
       query.findSuggestionsBy,
+      query.findTestStepsStartedBy,
       query.findTestStepsFinishedBy,
     ]) {
       expect(() => lookup(event), throwsArgumentError);

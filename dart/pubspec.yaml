@@ -4,8 +4,9 @@ description: >-
   and attachments in Dart.
 version: 0.1.0
 homepage: https://github.com/cucumber/query
-repository: https://github.com/cucumber/query/tree/main/dart
+repository: https://github.com/cucumber/query
 issue_tracker: https://github.com/cucumber/query/issues
+documentation: https://github.com/cucumber/query/tree/main/dart
 
 funding:
   - https://opencollective.com/cucumber
