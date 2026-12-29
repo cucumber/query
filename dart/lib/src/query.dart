@@ -248,12 +248,17 @@ final class Query {
   ///
   /// Throws [ArgumentError] unless [event] is a [TestCaseStarted],
   /// [TestCaseFinished], [TestStepStarted], or [TestStepFinished].
-  TestCase? findTestCaseBy(Object event) {
-    final start = event is TestCaseStarted
-        ? event
-        : findTestCaseStartedBy(event);
-    return _testCasesById[start?.testCaseId];
-  }
+  TestCase? findTestCaseBy(Object event) => switch (event) {
+    TestCaseStarted() => _testCasesById[event.testCaseId],
+    TestCaseFinished() || TestStepStarted() || TestStepFinished() =>
+      _testCasesById[findTestCaseStartedBy(event)?.testCaseId],
+    _ => throw ArgumentError.value(
+      event,
+      'event',
+      'Expected TestCaseStarted, TestCaseFinished, '
+          'TestStepStarted, or TestStepFinished',
+    ),
+  };
 
   TestCaseStarted? _attempt(Object event) => switch (event) {
     TestCaseStarted() => event,
@@ -365,10 +370,19 @@ final class Query {
   ///
   /// Throws [ArgumentError] unless [event] is a [TestCase], [TestCaseStarted],
   /// [TestCaseFinished], [TestStepStarted], or [TestStepFinished].
-  Pickle? findPickleBy(Object event) {
-    final testCase = event is TestCase ? event : findTestCaseBy(event);
-    return _picklesById[testCase?.pickleId];
-  }
+  Pickle? findPickleBy(Object event) => switch (event) {
+    TestCase() => _picklesById[event.pickleId],
+    TestCaseStarted() ||
+    TestCaseFinished() ||
+    TestStepStarted() ||
+    TestStepFinished() => _picklesById[findTestCaseBy(event)?.pickleId],
+    _ => throw ArgumentError.value(
+      event,
+      'event',
+      'Expected TestCase, TestCaseStarted, TestCaseFinished, '
+          'TestStepStarted, or TestStepFinished',
+    ),
+  };
 
   /// The compiled step or `null` for a hook.
   PickleStep? findPickleStepBy(TestStep step) =>
@@ -410,7 +424,8 @@ final class Query {
 
   /// The Gherkin path to [item], or `null` if unavailable.
   ///
-  /// Use the original instance for features and documents without a URI.
+  /// Features are matched by object identity. Gherkin documents are matched
+  /// by URI, or by object identity when no URI is available.
   /// Throws [ArgumentError] unless [item] is a [GherkinDocument], [Feature],
   /// [Rule], [Scenario], [Examples], [TableRow], [Pickle], [TestCaseStarted],
   /// or [TestCaseFinished].
