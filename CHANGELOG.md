@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- [Dart] Add initial Dart implementation
+
 ## [16.4.0] - 2026-11-15
 ### Added
 - [Java] Add OSGI Bundle name ([#231](https://github.com/cucumber/query/pull/231))
