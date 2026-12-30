@@ -1,0 +1,30 @@
+name: cucumber_query
+description: >-
+  Query Cucumber Messages for Gherkin scenarios, steps, test results,
+  and attachments in Dart.
+version: 0.1.0
+homepage: https://github.com/cucumber/query
+repository: https://github.com/cucumber/query
+issue_tracker: https://github.com/cucumber/query/issues
+documentation: https://github.com/cucumber/query/tree/main/dart
+
+funding:
+  - https://opencollective.com/cucumber
+  - https://github.com/sponsors/cucumber
+
+environment:
+  sdk: ^3.9.0
+
+topics:
+  - cucumber
+  - bdd
+  - gherkin
+  - testing
+  - ndjson
+
+dependencies:
+  cucumber_messages: ^35.0.0
+
+dev_dependencies:
+  coverage: 1.15.1
+  test: ^1.31.0

@@ -17,6 +17,9 @@
   <a href="https://rubygems.org/gems/cucumber-query">
     <img src="https://img.shields.io/gem/v/cucumber-query.svg?color=dark-green" alt="rubygems">
   </a>
+  <a href="https://pub.dev/packages/cucumber_query">
+    <img src="https://img.shields.io/pub/v/cucumber_query.svg?color=dark-green" alt="pub">
+  </a>
   <a href="https://github.com/cucumber/query/actions/workflows/release-github.yaml">
     <img src="https://github.com/cucumber/query/actions/workflows/release-github.yaml/badge.svg" alt="build">
   </a>
